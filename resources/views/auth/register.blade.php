@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Reģistrācija</h1>
+
+    <form action="{{ route('register.store') }}" method="POST">
+        @csrf
+        @if ($errors->any())
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        @endif
+        <label for="first_name">Vārds:</label>
+        <input type="text" name="first_name" id="first_name" required><br>
+
+        <label for="last_name">Uzvārds:</label>
+        <input type="text" name="last_name" id="last_name" required><br>
+
+        <label for="email">E-pasts:</label>
+        <input type="email" name="email" id="email" required><br>
+
+        <label for="password">Parole:</label>
+        <input type="password" name="password" id="password" required><br>
+
+        <label for="password_confirmation">Apstiprināt paroli:</label>
+        <input type="password" name="password_confirmation" id="password_confirmation" required><br>
+
+        <button type="submit">Reģistrēties</button>
+
+        <a href="{{ route('login') }}">Pieslēgties</a>
+</body>
+</html>
